@@ -1,9 +1,14 @@
 require('dotenv').config();
 const express = require('express');
 const PORT = process.env.PORT;
+const patientRoutes = require('./routes/patients');
 
 const app = express();
+const cors = require('cors');
+
+app.use(cors());
 app.use(express.json());
+app.use('/api/patients', patientRoutes);
 
 const db = require('./config/db');
 
